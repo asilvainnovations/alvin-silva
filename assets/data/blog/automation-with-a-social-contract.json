@@ -1,0 +1,83 @@
+{
+  "slug": "automation-with-a-social-contract",
+  "title": "Automation Needs a Social Contract",
+  "date": "2026-12-15",
+  "domain": "ai-data-digital-divide",
+  "tags": [
+    "automation",
+    "AI governance",
+    "accountability",
+    "digital inclusion"
+  ],
+  "readingMinutes": 3,
+  "excerpt": "Automation should come with explicit terms about benefit, burden, authority, and appeal. Efficiency alone cannot settle whether a system deserves trust.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Automation is usually introduced through a promise of speed, consistency, or reduced effort. Those benefits can be real, but they do not answer the political question at the centre of adoption: who accepts which burdens so that someone else gains which advantage?"
+    },
+    {
+      "type": "p",
+      "text": "I use the phrase social contract to make that question practical. I do not mean a ceremonial set of principles. I mean explicit, reviewable terms governing what a system may do, who can challenge it, who must respond, and how the people affected share in its value."
+    },
+    {
+      "type": "h2",
+      "text": "Efficiency can relocate work"
+    },
+    {
+      "type": "p",
+      "text": "A process may become faster for an institution while becoming harder for the person navigating it. An automated intake can remove staff time from one step and shift effort onto people completing unfamiliar forms, correcting records, or searching for help. A recommendation tool can simplify a decision for its operator while making the basis of that decision less visible to the person affected."
+    },
+    {
+      "type": "p",
+      "text": "This is why I would assess the whole journey rather than the automated step. Saved time inside an organisation is not a sufficient measure if confusion, exclusion, and correction costs accumulate elsewhere."
+    },
+    {
+      "type": "h2",
+      "text": "Five clauses worth making explicit"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Purpose and limits.** State the specific decision or task being supported, what the system is not authorised to do, and which contexts are outside its intended use.",
+        "**Voice before deployment.** Give affected people a meaningful way to shape the design, including the option to challenge whether automation belongs in the process at all.",
+        "**Accountable authority.** Name a human institution responsible for the outcome. Human oversight is not meaningful if the nominated reviewer lacks time, information, independence, or power to intervene.",
+        "**Contestability and remedy.** Provide an understandable explanation, an accessible appeal route, and a practical way to correct data or reverse a harmful decision.",
+        "**Benefit and burden sharing.** Examine whose labour is reduced, whose is increased, who gains new capability, and who bears errors or exclusion."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Keeping a human in the loop is not enough. The human needs a real opportunity to change what the loop produces.",
+      "cite": "Working principle"
+    },
+    {
+      "type": "h2",
+      "text": "Design for refusal and interruption"
+    },
+    {
+      "type": "p",
+      "text": "A trustworthy system needs more than a launch checklist. It needs stop conditions. Leaders should be able to pause automation when error patterns become concerning, when the operating context shifts, or when the appeal process reveals that the original assumptions no longer hold."
+    },
+    {
+      "type": "p",
+      "text": "People also need a viable alternative where automation would otherwise make a service conditional on connectivity, a device, a particular identity credential, or confidence with a digital interface. An alternative channel is not inefficient duplication by definition. It can be part of equitable service design and operational continuity."
+    },
+    {
+      "type": "h2",
+      "text": "Start with a decision-centred review"
+    },
+    {
+      "type": "p",
+      "text": "Before procurement or deployment, I would bring operators, affected people, and those responsible for remedy around one concrete use case. Walk through an ordinary case, an ambiguous case, and a failure. At each point, ask what the system claims to know, what remains uncertain, who can intervene, and what happens next."
+    },
+    {
+      "type": "p",
+      "text": "The review should also revisit the agreement after use begins. Experience may expose workarounds, unequal burdens, or new dependencies that were invisible in the design room. A social contract that cannot be revised becomes another static compliance artefact."
+    },
+    {
+      "type": "callout",
+      "text": "The adoption question is not simply Can this be automated? It is Under what terms would automation be legitimate here? Name the authority, the alternatives, the appeal route, and the stop conditions before efficiency makes reversal difficult."
+    }
+  ]
+}

@@ -13,7 +13,7 @@
  * without any offline support. tools/validate-shell.py checks that
  * every PRECACHE entry exists on disk.
  */
-const CACHE_VERSION = 'asilva-v13-cioms';
+const CACHE_VERSION = 'asilva-v14-multidomain-blog';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -36,6 +36,8 @@ const PRECACHE = [
   '/assets/css/components.css',
   '/assets/css/visualizations.css',
   '/assets/css/app-shell.css',
+  '/assets/css/blog.css',
+  '/assets/js/blog-article.js',
   '/assets/js/boot.js',
   '/assets/js/core/app-shell.js',
   '/assets/js/core/util.js',

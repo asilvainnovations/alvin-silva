@@ -20,6 +20,7 @@
   ],
   "shortcuts": [
     { "name": "Portfolio", "short_name": "Work", "url": "/portfolio.html?source=pwa-shortcut", "icons": [{ "src": "/assets/logo-192.png", "sizes": "192x192" }] },
+    { "name": "Field Notes", "short_name": "Blog", "url": "/blog.html?source=pwa-shortcut", "icons": [{ "src": "/assets/logo-192.png", "sizes": "192x192" }] },
     { "name": "Ask the assistant", "short_name": "Ask", "url": "/chat.html?source=pwa-shortcut", "icons": [{ "src": "/assets/logo-192.png", "sizes": "192x192" }] },
     { "name": "Contact Alvin", "short_name": "Contact", "url": "/index.html?source=pwa-shortcut#contact", "icons": [{ "src": "/assets/logo-192.png", "sizes": "192x192" }] }
   ]

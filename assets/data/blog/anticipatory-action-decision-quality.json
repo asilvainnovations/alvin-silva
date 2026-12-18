@@ -1,0 +1,78 @@
+{
+  "slug": "anticipatory-action-decision-quality",
+  "title": "Anticipatory Action Is a Decision-Quality Problem",
+  "date": "2026-12-12",
+  "domain": "drr-cca-resilience",
+  "tags": [
+    "anticipatory action",
+    "decision-making",
+    "uncertainty",
+    "DRR"
+  ],
+  "readingMinutes": 3,
+  "excerpt": "A forecast can improve while decisions remain fragile. Anticipatory action needs explicit authority, proportionate options, and a way to learn without punishing uncertainty.",
+  "body": [
+    {
+      "type": "p",
+      "text": "When I think about anticipatory action, I resist starting with the trigger. A trigger is visible and technical, so it can easily become the centre of the design conversation. But the harder question comes first: what decision are we trying to improve, for whom, and under what uncertainty?"
+    },
+    {
+      "type": "p",
+      "text": "A forecast does not distribute supplies, release funds, or explain risk to a household. Institutions and people do those things. Treating anticipation as a forecasting exercise can therefore produce a more sophisticated warning attached to the same hesitant decision process. The information changes; the room where choices are made does not."
+    },
+    {
+      "type": "h2",
+      "text": "Judge the decision, not only the outcome"
+    },
+    {
+      "type": "p",
+      "text": "A good decision can be followed by a bad outcome, and a poor decision can be rescued by luck. This distinction matters when action is taken before a hazard's effects are fully known. If I review only what happened, I invite hindsight bias: acting early looks wasteful when impacts are limited, while waiting looks negligent when they are severe."
+    },
+    {
+      "type": "p",
+      "text": "I would instead ask whether the decision used the best information reasonably available, made its assumptions visible, considered who carried the downside, and preserved proportionate options. This is not an excuse for weak analysis. It is a defence against learning the wrong lesson from uncertainty."
+    },
+    {
+      "type": "h2",
+      "text": "Four parts of a decision-ready protocol"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**A decision statement.** Name the choice, the population or system affected, the decision owner, and the latest responsible moment to act. A trigger without an owner is only an alert.",
+        "**An evidence rule.** State which signals matter, how disagreement among them will be handled, and what local observation can add. Confidence should be communicated rather than hidden inside a colour code.",
+        "**An option ladder.** Match actions to different levels of confidence and consequence. Preparation, targeted support, and disruptive protective measures do not carry the same costs and should not share one automatic threshold.",
+        "**A review rule.** Decide in advance how activation, non-activation, and changing forecasts will be reviewed. Include effects on people who received assistance, people who did not, and people asked to implement it."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The purpose of a threshold is not to remove judgement. It is to make judgement timely, accountable, and open to examination.",
+      "cite": "Working principle"
+    },
+    {
+      "type": "h2",
+      "text": "Distribution is part of quality"
+    },
+    {
+      "type": "p",
+      "text": "The phrase no-regrets action can obscure real trade-offs. Time, money, attention, and trust are finite. An intervention that appears low-cost to an institution may be inconvenient or intrusive to the people receiving it. Conversely, avoiding a false alarm may look efficient while shifting the greatest risk toward those with the least margin to absorb it."
+    },
+    {
+      "type": "p",
+      "text": "For me, a credible protocol therefore records more than expected losses avoided. It asks whose priorities shaped the action, who may bear inconvenience or exclusion, how accessible the proposed support is, and what recourse exists when the process gets something wrong."
+    },
+    {
+      "type": "h2",
+      "text": "A practical test before the next season"
+    },
+    {
+      "type": "p",
+      "text": "Take one existing trigger and run a short tabletop exercise around a deliberately ambiguous signal. Do not ask participants to predict the perfect outcome. Ask them to identify the decision owner, choose a proportionate option, explain the trade-offs, and specify what would make them escalate, pause, or stand down."
+    },
+    {
+      "type": "callout",
+      "text": "If the exercise produces a clearer forecast requirement but no clearer authority, resources, communication path, or review process, it has exposed the real gap. Anticipatory action becomes dependable when institutions can make defensible choices before certainty arrives—not when they promise to eliminate uncertainty."
+    }
+  ]
+}

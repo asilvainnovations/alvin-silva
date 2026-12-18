@@ -46,7 +46,7 @@
        Menu sheet, and the footer icon bar. Order is the visitor's order. */
     primary: [
       { id: 'portfolio', label: 'Portfolio', desc: 'Platforms, consulting engagements, and reports', href: 'portfolio.html', icon: 'grid' },
-      { id: 'blog', label: 'Blog', desc: 'Notes on systems thinking, evaluation, and resilience', href: 'blog.html', icon: 'pen' },
+      { id: 'blog', label: 'Blog', desc: 'Field notes on resilience, well-being, systems, and digital inclusion', href: 'blog.html', icon: 'pen' },
       { id: 'faq', label: 'FAQ', desc: 'How engagements, fees, and delivery work', href: 'index.html#faq', icon: 'help' },
       { id: 'contact', label: 'Contact', desc: 'Replies within one business day', href: 'index.html#contact', icon: 'mail' },
       { id: 'chat', label: 'Chat', desc: 'Ask the assistant, answered from the verified record', href: 'chat.html', icon: 'chat' }
