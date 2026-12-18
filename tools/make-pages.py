@@ -17,6 +17,8 @@ elements that don't exist, and hard-coded figures into every page.
     python3 tools/make-pages.py blog.html    # build one
     python3 tools/make-pages.py --check      # exit 1 if any page is stale
 """
+import html as html_lib
+import json
 import re
 import sys
 from pathlib import Path
@@ -42,7 +44,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900'
          '&family=Poppins:wght@300;400;500;600&family=Roboto+Condensed:wght@400;500;600;700'
-         '&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">')
+         '&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">')
 
 # Shared by every generated page: reveal-on-scroll and the shell hand-off.
 PAGE_JS = r"""<script>
@@ -90,13 +92,14 @@ def head(title, desc, canon, extra=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{extra}
+
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/core.css">
 <link rel="stylesheet" href="assets/css/visualizations.css">
 <link rel="stylesheet" href="style.css">
 {FONTS}
 {STYLE}
+{extra}
 <link rel="stylesheet" href="assets/css/app-shell.css">
 </head>"""
 
@@ -121,94 +124,124 @@ def page(name, title, desc, main_html, *, extra_head='', body_attrs='', extra_cs
 
 
 MODULE_CSS = """<style>
-/* Blog + Chorus + Chat module styling — extends index.html's tokens. */
+/* Chorus + Chat module styling. Blog styles live in assets/css/blog.css. */
 .page-intro{padding-top:clamp(2rem,6vw,4rem)}
 .page-intro .section-title{font-size:clamp(2rem,6vw,3rem)}
 .page-intro .section-lede{text-align:center;max-width:62ch;margin:0 auto 1.8rem;color:var(--text-2);font-weight:300}
-.blog-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.blog-card{padding:20px;border-radius:var(--radius);border:1px solid var(--line);background:var(--glass);
- display:flex;flex-direction:column;gap:8px;transition:transform .2s ease,border-color .2s ease}
-.blog-card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.blog-card h3{margin:0;font-size:1.06rem;line-height:1.35;letter-spacing:-.015em}
-.blog-card h3 a{color:var(--text);text-decoration:none}
-.blog-card h3 a:hover{color:var(--accent)}
-.blog-card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;color:var(--text-3);margin:0}
-.blog-tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font-size:.68rem;letter-spacing:.02em}
-.blog-excerpt{margin:0;font-size:.9rem;line-height:1.6;color:var(--text-2)}
-.blog-read{font-size:.72rem;color:var(--text-3);margin-top:auto}
-.blog-more{margin-top:18px}
-.blog-more a{color:var(--link);font-weight:600}
-.blog-status{color:var(--text-3);padding:26px 0}
-.blog-post{max-width:72ch;margin:0 auto}
-.blog-post h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
-.blog-lede{font-size:1.06rem;line-height:1.65;color:var(--text-2);padding-bottom:16px;border-bottom:1px solid var(--divider)}
-.blog-body{font-size:1rem;line-height:1.75;color:var(--text-2)}
-.blog-body h2{font-size:1.32rem;margin:2em 0 .5em;color:var(--text);letter-spacing:-.015em}
-.blog-body h3{font-size:1.09rem;margin:1.6em 0 .4em;color:var(--text)}
-.blog-body p{margin:0 0 1.1em}
-.blog-body ul{margin:0 0 1.2em;padding-left:1.3em}
-.blog-body li{margin-bottom:.55em}
-.blog-body blockquote{margin:1.6em 0;padding:2px 0 2px 20px;border-left:3px solid var(--accent);color:var(--text)}
-.blog-body blockquote p{margin:0 0 .3em;font-size:1.06rem;font-style:italic}
-.blog-body blockquote cite{font-size:.8rem;color:var(--text-3);font-style:normal}
-.blog-body figure{margin:1.8em 0}
-.blog-body figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
-.blog-body figcaption{font-size:.78rem;color:var(--text-3);margin-top:8px;text-align:center}
-.blog-callout{margin:1.6em 0;padding:15px 18px;border-radius:var(--radius);border:1px solid var(--line-gold);background:var(--accent-soft);font-size:.93rem;line-height:1.65}
-.blog-back{margin:0 0 14px}
-.blog-back a{color:var(--text-3);font-size:.84rem;text-decoration:none}
-.blog-back a:hover{color:var(--accent)}
-.blog-cta{margin-top:2.4rem;padding:clamp(1.2rem,4vw,2rem);border-radius:20px;border:1px solid var(--line-gold);
- background:linear-gradient(135deg,rgba(255,215,0,.10),rgba(0,102,255,.08));display:grid;gap:1rem;align-items:center}
-.blog-cta h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:0 0 .3rem}
-.blog-cta p{margin:0;color:var(--text-2)}
-.blog-cta .cta-row{margin:0}
-.composer-panel{margin-top:1.4rem;padding:1rem 1.2rem;border-radius:14px;border:1px dashed var(--line-gold);display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
-.composer-panel p{margin:0;font-size:.88rem;color:var(--text-2)}
-.composer-panel .tag{font:700 .66rem var(--font-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .chat-shell{max-width:860px;margin:0 auto;height:min(70vh,640px)}
-@media (min-width:760px){.blog-cta{grid-template-columns:1fr auto}}
 </style>"""
 
 # --- blog.html -------------------------------------------------------------
-# Front end: modules/blog.js mounts on [data-asilva-blog] (list + #/blog/<slug>).
-# Back end: assets/data/blog/index.json + <slug>.json, authored with
-# tools/blog-composer.html (operator-only; revealed below in operator mode).
-blog_main = """<section class="section page-intro">
-  <div class="wrap">
-    <div class="blog-intro">
-      <p class="kicker">Blog</p>
-      <h1 class="section-title">Notes from <span class="hl">practice</span></h1>
-      <p class="section-lede">Short pieces on systems thinking, evaluation, and the
-        unglamorous mechanics of getting development work to actually land.</p>
+# Front end: modules/blog.js enhances a server-independent static archive.
+# Clean article pages are generated by tools/build-blog.py. Both use the same
+# manifest and typed post files in assets/data/blog/.
+BLOG_DOMAINS = {
+    'drr-cca-resilience': ('DRR–CCA & Resilience', 'Anticipatory action, climate adaptation, and resilience that survives contact with real institutions.'),
+    'wellbeing-personal-resilience': ('Well-Being & Personal Resilience', 'Sustainable recovery, self-trust, and inner capacity without relentless self-optimization.'),
+    'systems-strategic-thinking': ('Systems, Innovation & Strategy', 'Systems thinking, social innovation, strategic reasoning, evaluation, and development practice.'),
+    'ai-data-digital-divide': ('AI, Data & Digital Inclusion', 'Responsible automation, useful analytics, and technology that closes rather than widens gaps.')
+}
+
+
+def blog_posts():
+    path = ROOT / 'assets/data/blog/index.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return sorted((p for p in data.get('posts', []) if p.get('status') == 'published'),
+                  key=lambda p: p.get('date', ''), reverse=True)
+
+
+def blog_card_static(post, index):
+    esc = lambda value: html_lib.escape(str(value or ''), quote=True)
+    domain = post.get('domain', 'systems-strategic-thinking')
+    domain_label = BLOG_DOMAINS.get(domain, BLOG_DOMAINS['systems-strategic-thinking'])[0]
+    tags = ''.join('<li>' + esc(tag) + '</li>' for tag in post.get('tags', [])[:3])
+    return f'''<li class="blog-list-item" data-domain="{esc(domain)}">
+<article class="blog-card">
+  <span class="blog-card-index">{index:02d}</span>
+  <div>
+    <div class="blog-card-meta"><span class="blog-card-domain">{esc(domain_label)}</span><span>{esc(post.get('date'))}</span><span>{esc(post.get('readingMinutes'))} min read</span></div>
+    <h2><a href="blog/{esc(post.get('slug'))}">{esc(post.get('title'))}</a></h2>
+    <p class="blog-card-excerpt">{esc(post.get('excerpt'))}</p>
+    <div class="blog-card-footer"><ul class="blog-tag-list" aria-label="Tags">{tags}</ul></div>
+  </div>
+</article></li>'''
+
+
+def blog_featured_static(post):
+    if not post:
+        return ''
+    esc = lambda value: html_lib.escape(str(value or ''), quote=True)
+    domain = post.get('domain', 'systems-strategic-thinking')
+    label = BLOG_DOMAINS.get(domain, BLOG_DOMAINS['systems-strategic-thinking'])[0]
+    return f'''<article class="blog-featured-card" data-domain="{esc(domain)}">
+  <div class="blog-featured-visual" aria-hidden="true"><span class="blog-featured-mark">A</span></div>
+  <div class="blog-featured-body">
+    <p class="blog-section-label">Featured field note</p>
+    <div class="blog-card-meta"><span class="blog-card-domain">{esc(label)}</span><span>{esc(post.get('date'))}</span><span>{esc(post.get('readingMinutes'))} min read</span></div>
+    <h2><a href="blog/{esc(post.get('slug'))}">{esc(post.get('title'))}</a></h2>
+    <p>{esc(post.get('excerpt'))}</p>
+  </div>
+</article>'''
+
+
+_posts = blog_posts()
+_topic_buttons = ''.join(
+    f'<button class="blog-topic-button" type="button" data-blog-topic data-topic="{key}" aria-pressed="false" disabled>{html_lib.escape(value[0])}<span data-topic-count="{key}"></span></button>'
+    for key, value in BLOG_DOMAINS.items())
+_domain_controls = ''.join(
+    f'''<li data-domain="{key}"><button class="domain-field-button" type="button" data-blog-topic data-topic="{key}" aria-pressed="false" disabled>
+      <span class="domain-field-index">0{i}</span><span class="domain-field-name">{html_lib.escape(value[0])}</span><span class="domain-field-count" data-topic-count="{key}"></span>
+    </button></li>''' for i, (key, value) in enumerate(BLOG_DOMAINS.items(), 1))
+_domain_guide = ''.join(
+    f'<li data-domain="{key}"><strong>{html_lib.escape(value[0])}</strong><span>{html_lib.escape(value[1])}</span></li>'
+    for key, value in BLOG_DOMAINS.items())
+_static_cards = '\n'.join(blog_card_static(post, i) for i, post in enumerate(_posts, 1))
+
+blog_main = f"""<section class="blog-hero" aria-labelledby="blog-title">
+  <div class="wrap blog-hero-grid">
+    <div>
+      <p class="blog-overline">Field notes for people building what comes next</p>
+      <h1 id="blog-title">One practice.<br><em>Four ways</em> to see it.</h1>
+      <p class="blog-hero-copy">Essays on resilience, well-being, systems innovation, strategic thinking, responsible AI, and digital inclusion — grounded in the practical question of what helps people and institutions act better.</p>
+      <div class="blog-hero-actions"><a class="btn btn-primary" href="#article-index">Explore the essays</a><a class="blog-text-link" href="index.html#contact">Discuss a challenge <span aria-hidden="true">→</span></a></div>
+      <dl class="blog-hero-stats"><div><dt>Editorial domains</dt><dd>04</dd></div><div><dt>Published essays</dt><dd data-blog-total>{len(_posts):02d}</dd></div><div><dt>Reading time</dt><dd>{sum(int(p.get('readingMinutes', 0)) for p in _posts)} min</dd></div></dl>
     </div>
-    <div data-asilva-blog><p class="blog-status">Loading the latest posts…</p></div>
-    <aside class="blog-cta" aria-labelledby="blogCtaTitle">
-      <div>
-        <h2 id="blogCtaTitle">Working on something like this?</h2>
-        <p>Tell me the outcome you’re accountable for. You’ll get a structured reply within one business day.</p>
+    <div class="domain-field" data-domain-field>
+      <canvas data-domain-canvas aria-hidden="true"></canvas>
+      <ol class="domain-field-list">{_domain_controls}</ol>
+      <button class="domain-motion-toggle" type="button" data-field-toggle aria-pressed="false" disabled>Pause motion</button>
+    </div>
+  </div>
+</section>
+<nav class="blog-topic-band" aria-label="Filter essays by domain"><div class="wrap blog-topic-scroll">
+  <button class="blog-topic-button" type="button" data-blog-topic data-topic="all" aria-pressed="true" disabled>All essays<span data-topic-count="all">{len(_posts):02d}</span></button>{_topic_buttons}
+</div></nav>
+<section class="blog-archive" id="article-index" data-asilva-blog aria-label="Essay archive">
+  <div class="wrap blog-archive-layout">
+    <div class="blog-archive-main">
+      <div class="blog-featured" data-blog-featured>{blog_featured_static(_posts[0] if _posts else None)}</div>
+      <div class="blog-tools" role="search" aria-label="Search and sort essays">
+        <div class="blog-search"><label for="blog-search">Search the archive</label><input id="blog-search" data-blog-search type="search" placeholder="Try ‘anticipatory action’, ‘recovery’, or ‘AI’" autocomplete="off" spellcheck="false" disabled><button class="blog-search-clear" type="button" data-blog-search-clear hidden disabled>Clear</button></div>
+        <div class="blog-sort"><label for="blog-sort">Sort essays</label><select id="blog-sort" data-blog-sort disabled><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="shortest">Quickest to read</option></select></div>
       </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="index.html#contact" data-tip="Goes straight to Alvin’s inbox — reply within one business day">Start a conversation</a>
-        <a class="btn btn-ghost" href="chat.html">Ask the assistant</a>
-      </div>
-    </aside>
-    <aside class="composer-panel" id="composerPanel" hidden aria-label="Blog composer">
-      <p><span class="tag">Operator</span><br>Write a new post: the composer loads the live manifest, previews your post, and exports
-        <code>index.json</code> + <code>&lt;slug&gt;.json</code> for <code>assets/data/blog/</code>.</p>
-      <a class="btn btn-gold btn-sm" href="tools/blog-composer.html">Open the blog composer</a>
+      <div class="blog-filter-row"><p class="blog-results-count" data-blog-count role="status" aria-live="polite">{len(_posts)} essays</p><button class="blog-saved-toggle" type="button" data-blog-saved aria-pressed="false" disabled>Reading list <span data-blog-saved-count>0</span></button></div>
+      <noscript><p class="blog-privacy-note">Search, filters, sorting, motion, and reading-list controls require JavaScript. All published essays remain available below.</p></noscript>
+      <p class="sr-only" data-blog-message role="status" aria-live="polite"></p>
+      <button class="blog-inline-button" type="button" data-blog-retry hidden>Retry loading essays</button>
+      <ul class="blog-list" data-blog-list>{_static_cards}</ul>
+    </div>
+    <aside class="blog-rail" aria-label="Reading and editorial guides">
+      <section class="blog-rail-section" aria-labelledby="reading-list-title"><h2 id="reading-list-title">Your reading list</h2><p class="blog-reading-empty" data-blog-reading-empty>Save an essay to return to it here.</p><ol class="blog-reading-items" data-blog-reading-items></ol><p class="blog-privacy-note">Stored only in this browser. It does not sync across devices.</p></section>
+      <section class="blog-rail-section" aria-labelledby="domain-guide-title"><h2 id="domain-guide-title">The editorial map</h2><ul class="blog-domain-guide">{_domain_guide}</ul></section>
+      <section class="blog-rail-section" aria-labelledby="blog-author-title"><h2 id="blog-author-title">Written from practice</h2><p>Alvin M. Silva is a development-management professional, DRR–CCA consultant, systems-innovation practitioner, and certified international humanitarian. These essays examine how ideas become decisions, institutions, and useful change.</p><a class="blog-text-link" href="index.html#about-detail">About Alvin <span aria-hidden="true">→</span></a></section>
     </aside>
   </div>
-</section>"""
+</section>
+<section class="blog-endcap" aria-labelledby="blogCtaTitle"><div class="wrap blog-endcap-grid"><div><p class="blog-section-label">Continue the conversation</p><h2 id="blogCtaTitle">Working through a similar problem?</h2><p>Bring the outcome you are accountable for, the system around it, and where the work is stuck. That is usually enough to begin a useful conversation.</p></div><div class="cta-row"><a class="btn btn-primary" href="index.html#contact">Start a conversation</a><a class="btn btn-ghost" href="chat.html">Ask the assistant</a></div></div><div class="wrap"><aside class="composer-panel" id="composerPanel" hidden aria-label="Blog composer"><p><span class="tag">Operator</span> Draft and export a typed post, then generate its clean article page.</p><a class="btn btn-gold btn-sm" href="tools/blog-composer.html">Open the blog composer</a></aside></div></section>"""
 
 blog_js = r"""<script>
 (function () {
   'use strict';
-  /* One <h1> per view: the post renders its own title, so hide the intro. */
-  var intro = document.querySelector('.blog-intro');
-  function sync() { if (intro) intro.hidden = /^#\/blog\/.+/.test(location.hash); }
-  addEventListener('hashchange', sync); sync();
-  /* The composer link only appears in operator mode (?operator=on). */
   addEventListener('shell:ready', function () {
     var p = document.getElementById('composerPanel');
     if (p && window.ASilvaShell && window.ASilvaShell.operator) p.hidden = false;
@@ -268,9 +301,9 @@ notfound_main = """<section class="section">
 </section>"""
 
 PAGES = {
-    'blog.html': dict(title='Blog — Alvin M. Silva, MDM',
-                      desc='Notes on systems thinking, evaluation practice, and development management from Alvin M. Silva, MDM.',
-                      main_html=blog_main, extra_js=blog_js),
+    'blog.html': dict(title='Field Notes — Alvin M. Silva, MDM',
+                      desc='Essays on DRR–CCA and resilience, personal well-being, systems thinking, social innovation, strategic thinking, AI, data analytics, and digital inclusion by Alvin M. Silva, MDM.',
+                      main_html=blog_main, extra_head='<link rel="alternate" type="application/rss+xml" title="Alvin M. Silva — Field Notes" href="feed.xml">\n<link rel="stylesheet" href="assets/css/blog.css">', extra_js=blog_js),
     'chorus.html': dict(title='AI-Chorus — Alvin M. Silva, MDM',
                         desc="Ask one question and see how Alvin Silva's verified record reads across government, humanitarian, private-sector, and academic lenses.",
                         main_html=chorus_main),

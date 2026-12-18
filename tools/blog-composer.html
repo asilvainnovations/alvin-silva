@@ -126,6 +126,15 @@ code{background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-ra
       </div>
     </div>
     <div class="field">
+      <label for="domain">Editorial domain</label>
+      <select id="domain">
+        <option value="drr-cca-resilience">DRR–CCA &amp; Resilience</option>
+        <option value="wellbeing-personal-resilience">Well-Being &amp; Personal Resilience</option>
+        <option value="systems-strategic-thinking">Systems, Innovation &amp; Strategy</option>
+        <option value="ai-data-digital-divide">AI, Data &amp; Digital Inclusion</option>
+      </select>
+    </div>
+    <div class="field">
       <label for="tags">Tags (comma-separated)</label>
       <input id="tags" placeholder="systems thinking, evaluation, MEL">
     </div>
@@ -192,8 +201,9 @@ code{background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-ra
       <li>Download both files above.</li>
       <li>On GitHub, open <code>assets/data/blog/</code> in your repo.</li>
       <li><strong>Add file → Upload files</strong>, then select <em>both</em> downloaded files.</li>
-      <li>Commit. The post is live once the deploy finishes.</li>
-      <li>Open <a href="../blog.html">the blog</a> to check it. Post data is fetched fresh (network first), so no hard refresh is needed.</li>
+      <li>Upload both files to <code>assets/data/blog/</code> and commit.</li>
+      <li>Run <code>python3 tools/make-pages.py blog.html &amp;&amp; python3 tools/build-blog.py</code> to refresh the static archive, clean article page, RSS feed, and sitemap. Commit those generated files too.</li>
+      <li>Open <a href="../blog.html">the blog</a> and the new clean article URL to check the published result.</li>
     </ol>
     <div class="hint" style="margin-top:12px">
       Uploading <code>index.json</code> replaces the manifest, so it must contain
@@ -325,13 +335,13 @@ function sync() {
   const mins = readingMinutes(body);
 
   /* post file */
-  const post = { slug, title, date, tags, readingMinutes: mins, excerpt, body };
+  const post = { slug, title, date, domain: $('domain').value, tags, readingMinutes: mins, excerpt, body };
   $('out-post').value = JSON.stringify(post, null, 2);
   $('lbl-post').textContent = slug ? `${slug}.json — the post file` : 'The post file';
 
   /* manifest merged */
   if (manifest) {
-    const entry = { slug, title, date, tags, readingMinutes: mins,
+    const entry = { slug, title, date, domain: $('domain').value, tags, readingMinutes: mins,
                     status: $('status-sel').value, excerpt };
     const rest = manifest.posts.filter((x) => x.slug !== slug);
     const merged = [entry, ...rest].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -379,7 +389,7 @@ async function loadLive() {
     } catch (_) { /* try next */ }
   }
   /* Opened from the filesystem, where fetch is blocked. Degrade honestly. */
-  manifest = { raw:{ "$schema":"internal://asilva/blog/v1", updated:'', posts:[] }, posts:[] };
+  manifest = { raw:{ "$schema":"internal://asilva/blog/v2", updated:'', posts:[] }, posts:[] };
   $('manifest-note').innerHTML =
     '<strong>Could not load the live manifest.</strong> Open this file through the ' +
     'site (e.g. <code>/tools/blog-composer.html</code>) rather than from your ' +
@@ -394,7 +404,7 @@ function saveDraft() {
   try {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
       title:$('title').value, slug:$('slug').value, date:$('date').value,
-      tags:$('tags').value, excerpt:$('excerpt').value,
+      domain:$('domain').value, tags:$('tags').value, excerpt:$('excerpt').value,
       status:$('status-sel').value, blocks
     }));
   } catch (_) {}
@@ -404,6 +414,7 @@ function loadDraft() {
     const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
     if (!d) return false;
     $('title').value=d.title||''; $('slug').value=d.slug||''; $('date').value=d.date||'';
+    $('domain').value=d.domain||'systems-strategic-thinking';
     $('tags').value=d.tags||''; $('excerpt').value=d.excerpt||'';
     $('status-sel').value=d.status||'published';
     blocks = d.blocks || [];
@@ -439,9 +450,10 @@ async function copy(id) {
 }
 
 /* ------------------------------------------------------------ init */
-['title','slug','date','tags','excerpt','status-sel'].forEach((id) =>
+['title','slug','date','domain','tags','excerpt','status-sel'].forEach((id) =>
   $(id).addEventListener('input', sync));
 $('status-sel').addEventListener('change', sync);
+$('domain').addEventListener('change', sync);
 
 if (!loadDraft()) {
   $('date').value = new Date().toISOString().slice(0,10);
