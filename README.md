@@ -735,6 +735,8 @@ Data Quality
      ↓
 Statistical Analysis
      ↓
+Segmentation
+     ↓
 Issue Mapping
      ↓
 Trend Detection
