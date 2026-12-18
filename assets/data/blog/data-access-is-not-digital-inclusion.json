@@ -1,0 +1,84 @@
+{
+  "slug": "data-access-is-not-digital-inclusion",
+  "title": "Data Access Is Not the Same as Digital Inclusion",
+  "date": "2026-11-20",
+  "domain": "ai-data-digital-divide",
+  "tags": [
+    "digital inclusion",
+    "data governance",
+    "accessibility",
+    "public services"
+  ],
+  "readingMinutes": 3,
+  "excerpt": "Publishing data or moving a service online expands availability, but inclusion depends on whether people can reach, interpret, question, and safely act on what is provided.",
+  "body": [
+    {
+      "type": "p",
+      "text": "Making information available online is valuable. It is also an incomplete theory of inclusion. A dataset can be public and remain practically unreachable; a digital service can be technically operational and still place the hardest work on the people least equipped to navigate it."
+    },
+    {
+      "type": "p",
+      "text": "I find it useful to separate access from inclusion. Access asks whether something can, in principle, be obtained. Inclusion asks whether people can participate with understanding, agency, safety, and a realistic prospect of influencing what happens next."
+    },
+    {
+      "type": "h2",
+      "text": "The distance between available and usable"
+    },
+    {
+      "type": "p",
+      "text": "That distance contains ordinary barriers: cost, connectivity, device access, language, disability, unfamiliar terminology, documentation requirements, and concerns about privacy. It also contains institutional barriers. A person may be able to read a dashboard yet have no route to correct an underlying record or challenge a decision based on it."
+    },
+    {
+      "type": "p",
+      "text": "Simply adding more data can make navigation harder. Volume does not resolve relevance, and visual sophistication does not guarantee comprehension. The important design question is not whether information has been released, but whether someone can connect it to a decision that matters in their life."
+    },
+    {
+      "type": "h2",
+      "text": "A six-part inclusion test"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Reach.** Can people obtain the information or service through channels they can realistically use, including when connectivity or devices are limited?",
+        "**Understand.** Are language, format, accessibility, and explanation designed around different users rather than around the institution's internal categories?",
+        "**Act.** Does the information lead to a clear next step, or does responsibility for interpretation and coordination simply move to the user?",
+        "**Question.** Can people ask what a field means, challenge an assumption, and correct inaccurate information without needing specialist knowledge?",
+        "**Be safe.** Is it clear what personal information is collected, why it is needed, who can use it, and what choices or protections exist?",
+        "**Influence.** Can affected people shape priorities, service design, and data governance, or are they present only as end users and data subjects?"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "An open dataset is an offer of access. Digital inclusion begins when people have the capability and standing to respond to that offer.",
+      "cite": "Working principle"
+    },
+    {
+      "type": "h2",
+      "text": "Do not confuse adoption with consent"
+    },
+    {
+      "type": "p",
+      "text": "Use of a digital channel does not necessarily mean it is preferred. It may be the only practical route to a needed service. For that reason, I would be cautious about treating uptake as proof that inclusion has improved. A more revealing review asks who abandons the process, who needs assistance to complete it, who incurs additional costs, and who avoids it because of legitimate concern."
+    },
+    {
+      "type": "p",
+      "text": "Non-digital support should not automatically be framed as a transitional inconvenience. Assisted channels, telephone support, paper options, or in-person help may remain necessary for accessibility, trust, and resilience. The goal is meaningful service, not the disappearance of every analogue route."
+    },
+    {
+      "type": "h2",
+      "text": "Audit one complete journey"
+    },
+    {
+      "type": "p",
+      "text": "A practical starting point is to choose one data-enabled service and follow it from discovery to resolution. Include a user with limited connectivity, someone who needs an accessible format, and someone disputing the information held about them. Record where each person must supply extra time, money, knowledge, or documentation to keep moving."
+    },
+    {
+      "type": "p",
+      "text": "Then examine the institution's side of the same journey. Is anyone resourced to answer questions and make corrections? Are frontline staff allowed to resolve ambiguity? Does feedback alter the system, or disappear into a help desk log?"
+    },
+    {
+      "type": "callout",
+      "text": "Before announcing expanded access, identify what a person can newly understand, do, contest, and change. Digital inclusion is not achieved when information crosses a server boundary. It is achieved when capability and accountable participation cross the institutional boundary too."
+    }
+  ]
+}

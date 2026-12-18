@@ -1,0 +1,82 @@
+{
+  "slug": "resilience-after-the-planning-workshop",
+  "title": "What Resilience Work Owes People After the Workshop Ends",
+  "date": "2026-11-26",
+  "domain": "drr-cca-resilience",
+  "tags": [
+    "resilience",
+    "participation",
+    "facilitation",
+    "accountability"
+  ],
+  "readingMinutes": 3,
+  "excerpt": "Participation creates obligations beyond a successful workshop: return what was learned, explain what changed, protect unfinished commitments, and leave decisions in capable hands.",
+  "body": [
+    {
+      "type": "p",
+      "text": "A resilience planning workshop can end with full walls, a shared vocabulary, and a genuine sense of momentum. It can also leave participants unsure about what happens to their contributions. I have come to see that uncertainty as more than a communications gap. It is a question of what the work owes the people who made it possible."
+    },
+    {
+      "type": "p",
+      "text": "Participation is often counted at the point of attendance. The obligations created by participation, however, begin after attendance. People offer time, experience, disagreement, and sometimes sensitive knowledge about their own exposure. A polished workshop report does not, by itself, settle that debt."
+    },
+    {
+      "type": "h2",
+      "text": "Return meaning, not just documentation"
+    },
+    {
+      "type": "p",
+      "text": "The first obligation is to return an intelligible account of what was heard. That account should preserve material differences rather than sanding every discussion into consensus. If participants identified incompatible priorities, uncertain evidence, or concerns that could not be resolved, those are findings—not facilitation failures."
+    },
+    {
+      "type": "p",
+      "text": "I would make the return usable in the settings where the knowledge originated. That may mean a short plain-language summary, an accessible visual, a verbal briefing, or an offline copy. Translation is not merely converting words between languages; it is converting a technical artefact into something people can inspect and use."
+    },
+    {
+      "type": "h2",
+      "text": "Close the feedback loop honestly"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**What changed.** Show which proposals, criteria, or assumptions were altered because of participation.",
+        "**What did not change.** Explain the constraint or disagreement plainly. A respectful no is more accountable than an ambiguous later.",
+        "**What remains undecided.** Identify the actual decision owner and the next meaningful opportunity to influence the choice.",
+        "**What participants should not be expected to carry.** Do not convert community enthusiasm into unpaid coordination, monitoring, or maintenance without explicit agreement and support."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "This discipline also protects facilitators from overpromising. I can commit to a transparent process without promising an outcome that depends on budgets, mandates, or decisions outside my control. Clarity about limited influence is not disempowering; false certainty is."
+    },
+    {
+      "type": "h2",
+      "text": "Design the handover before the opening session"
+    },
+    {
+      "type": "p",
+      "text": "Follow-through cannot depend on the memory or goodwill of one consultant. Before the workshop, I want the team to know where the decision record will live, who can update it, how commitments will be reviewed, and how participants can raise a correction. The format can be simple. Continuity matters more than sophistication."
+    },
+    {
+      "type": "quote",
+      "text": "A workshop is an event in a decision process. It should not be allowed to impersonate the whole process.",
+      "cite": "Working principle"
+    },
+    {
+      "type": "p",
+      "text": "Handover also includes disagreement. A final priority matrix may look orderly while concealing the concerns that matter most during implementation. Keeping a brief dissent and assumptions log allows later decision-makers to revisit the reasoning without reconstructing the entire room."
+    },
+    {
+      "type": "h2",
+      "text": "Measure what survives"
+    },
+    {
+      "type": "p",
+      "text": "Instead of treating the number of participants or completed action plans as sufficient evidence, I would examine a smaller set of follow-through questions. Can participants obtain the final decisions? Do they know who owns each commitment? Were changes fed back in a form they could use? Has anyone checked whether responsibilities are realistic for the people assigned them?"
+    },
+    {
+      "type": "callout",
+      "text": "A useful closing promise is specific: what will be returned, by whom, through which channel, and with what opportunity for correction. Resilience work earns trust not by making every workshop conclusive, but by remaining accountable after the room is cleared."
+    }
+  ]
+}

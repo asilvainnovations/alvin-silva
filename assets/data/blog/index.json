@@ -1,17 +1,74 @@
 {
-  "$schema": "internal://asilva/blog/v1",
-  "note": "Post manifest. Add an entry here and a matching <slug>.json in this folder. status:'draft' hides a post without deleting it.",
-  "updated": "2026-08-21",
+  "$schema": "internal://asilva/blog/v2",
+  "note": "Post manifest for the four-domain publication. Add an entry here and a matching <slug>.json in this folder, then run tools/make-pages.py blog.html and tools/build-blog.py. status:'draft' hides a post without deleting it.",
+  "updated": "2026-12-18",
   "posts": [
+    {
+      "slug": "automation-with-a-social-contract",
+      "title": "Automation Needs a Social Contract",
+      "date": "2026-12-15",
+      "domain": "ai-data-digital-divide",
+      "tags": ["automation", "AI governance", "accountability", "digital inclusion"],
+      "readingMinutes": 3,
+      "status": "published",
+      "excerpt": "Automation should come with explicit terms about benefit, burden, authority, and appeal. Efficiency alone cannot settle whether a system deserves trust."
+    },
+    {
+      "slug": "anticipatory-action-decision-quality",
+      "title": "Anticipatory Action Is a Decision-Quality Problem",
+      "date": "2026-12-12",
+      "domain": "drr-cca-resilience",
+      "tags": ["anticipatory action", "decision-making", "uncertainty", "DRR"],
+      "readingMinutes": 3,
+      "status": "published",
+      "excerpt": "A forecast can improve while decisions remain fragile. Anticipatory action needs explicit authority, proportionate options, and a way to learn without punishing uncertainty."
+    },
+    {
+      "slug": "personal-resilience-without-self-optimization",
+      "title": "Personal Resilience Without Turning Life Into a Metrics Dashboard",
+      "date": "2026-12-05",
+      "domain": "wellbeing-personal-resilience",
+      "tags": ["personal resilience", "wellbeing", "reflection", "habits"],
+      "readingMinutes": 3,
+      "status": "published",
+      "excerpt": "Measurement can support self-awareness, but resilience suffers when every feeling becomes a score and every difficult season becomes a personal performance failure."
+    },
+    {
+      "slug": "resilience-after-the-planning-workshop",
+      "title": "What Resilience Work Owes People After the Workshop Ends",
+      "date": "2026-11-26",
+      "domain": "drr-cca-resilience",
+      "tags": ["resilience", "participation", "facilitation", "accountability"],
+      "readingMinutes": 3,
+      "status": "published",
+      "excerpt": "Participation creates obligations beyond a successful workshop: return what was learned, explain what changed, protect unfinished commitments, and leave decisions in capable hands."
+    },
+    {
+      "slug": "data-access-is-not-digital-inclusion",
+      "title": "Data Access Is Not the Same as Digital Inclusion",
+      "date": "2026-11-20",
+      "domain": "ai-data-digital-divide",
+      "tags": ["digital inclusion", "data governance", "accessibility", "public services"],
+      "readingMinutes": 3,
+      "status": "published",
+      "excerpt": "Publishing data or moving a service online expands availability, but inclusion depends on whether people can reach, interpret, question, and safely act on what is provided."
+    },
+    {
+      "slug": "recovery-is-a-system-not-a-streak",
+      "title": "Recovery Is a System, Not a Streak",
+      "date": "2026-11-14",
+      "domain": "wellbeing-personal-resilience",
+      "tags": ["recovery", "personal resilience", "systems thinking", "habits"],
+      "readingMinutes": 3,
+      "status": "published",
+      "excerpt": "Streaks make consistency visible but interruption catastrophic. A recovery system instead designs for lapses, changing capacity, and a low-friction return."
+    },
     {
       "slug": "fixes-that-fail-in-education-reform",
       "title": "Fixes That Fail: Why Education Reforms Keep Rebounding",
       "date": "2026-08-12",
-      "tags": [
-        "systems thinking",
-        "education",
-        "MEL"
-      ],
+      "domain": "systems-strategic-thinking",
+      "tags": ["systems thinking", "education", "MEL"],
       "readingMinutes": 6,
       "status": "published",
       "excerpt": "A systems archetype explains why well-designed curriculum reforms often deliver relief first and regression later — and what to instrument instead."
@@ -20,11 +77,8 @@
       "slug": "what-a-roadmap-owes-its-region",
       "title": "What a Roadmap Owes Its Region",
       "date": "2026-07-28",
-      "tags": [
-        "BIRD",
-        "governance",
-        "investment"
-      ],
+      "domain": "systems-strategic-thinking",
+      "tags": ["BIRD", "governance", "investment"],
       "readingMinutes": 5,
       "status": "published",
       "excerpt": "Notes from building a decade-long binding investment framework: validation is not a formality, it is the load-bearing wall."
@@ -33,11 +87,8 @@
       "slug": "evaluation-without-theatre",
       "title": "Evaluation Without Theatre",
       "date": "2026-06-30",
-      "tags": [
-        "MEL",
-        "evaluation",
-        "practice"
-      ],
+      "domain": "systems-strategic-thinking",
+      "tags": ["MEL", "evaluation", "practice"],
       "readingMinutes": 7,
       "status": "published",
       "excerpt": "Most mid-term reviews are performed rather than used. A short argument for designing evaluations that a programme manager would voluntarily read."
