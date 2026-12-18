@@ -15,6 +15,12 @@ const REQUIRED = [
   "credentials.json",
   "manifest.webmanifest",
   "sw.js",
+  "blog.html",
+  "feed.xml",
+  "assets/css/blog.css",
+  "assets/js/modules/blog.js",
+  "assets/js/blog-article.js",
+  "assets/data/blog/index.json",
   "assets/css/core.css",
   "assets/css/components.css",
   "assets/css/visualizations.css",
@@ -150,6 +156,31 @@ for (const rel of ["credentials.json", "manifest.webmanifest", "assets/data/syst
 if (exists("assets/data/blog")) {
   for (const f of fs.readdirSync(path.join(ROOT, "assets/data/blog"))) {
     if (f.endsWith(".json")) validateJson(`assets/data/blog/${f}`);
+  }
+}
+
+// Every published essay needs a clean static page, not only a client-side route.
+if (exists("assets/data/blog/index.json")) {
+  try {
+    const manifest = JSON.parse(read("assets/data/blog/index.json"));
+    const domains = new Set([
+      "drr-cca-resilience",
+      "wellbeing-personal-resilience",
+      "systems-strategic-thinking",
+      "ai-data-digital-divide",
+    ]);
+    const slugs = new Set();
+    for (const post of manifest.posts || []) {
+      if (slugs.has(post.slug)) fail(`assets/data/blog/index.json: duplicate slug "${post.slug}"`);
+      slugs.add(post.slug);
+      if (post.status === "published") {
+        if (!domains.has(post.domain)) fail(`assets/data/blog/index.json: invalid domain for "${post.slug}"`);
+        if (!exists(`assets/data/blog/${post.slug}.json`)) fail(`Missing published post data: assets/data/blog/${post.slug}.json`);
+        if (!exists(`blog/${post.slug}/index.html`)) fail(`Missing static article: blog/${post.slug}/index.html`);
+      }
+    }
+  } catch (error) {
+    fail(`assets/data/blog/index.json: invalid blog manifest — ${error.message}`);
   }
 }
 

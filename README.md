@@ -628,40 +628,42 @@ Physical science should strengthen reasoning, not become pseudoscientific decora
 
 ---
 
-# 14. Future Blog
+# 14. Blog
 
-The Blog should become the thought-leadership layer of the ecosystem.
-
-Recommended categories:
+The Blog is the thought-leadership layer of the ecosystem. It is a static, multi-domain publication with four editorial channels:
 
 ```text
-Strategic Thinking
-Systems Thinking
-Climate Resilience
-Disaster Risk Reduction
-Development Management
-Humanitarian Innovation
-Sustainability
-Circular Economy
-Inclusive Governance
-Organizational Development
-Futures Thinking
-Systems Innovation
-Leadership
-Technology
+DRR–CCA & Resilience
+Well-Being & Personal Resilience
+Systems, Innovation & Strategy
+AI, Data & Digital Inclusion
 ```
 
-Each article should ideally contain:
+The production implementation includes:
 
-- Problem.
-- Context.
-- Evidence.
-- Analysis.
-- Systems implications.
-- Strategic options.
-- Practical recommendations.
-- References where appropriate.
-- Related portfolio projects.
+- A progressively enhanced archive with full-text search, domain filters, sorting, and loading/error/empty states.
+- A browser-local reading list; it never implies cross-device synchronization.
+- Clean, directly linkable article URLs with complete static HTML, canonical metadata, Open Graph, and BlogPosting structured data.
+- Reading progress, native sharing with clipboard fallback, print support, related essays, and previous/next navigation.
+- An RSS feed and clean article entries in the XML sitemap.
+- Theme, keyboard, reduced-motion, mobile, and offline support consistent with the rest of the platform.
+
+Articles use typed JSON blocks rather than injected HTML. Each article should contain a clear problem, context, analysis, systems implications, practical options, and references where appropriate. Do not fabricate project outcomes, evidence, or credentials.
+
+## Authoring and publishing
+
+1. Draft in `tools/blog-composer.html`, which saves the working draft only in the current browser.
+2. Upload the generated post JSON and merged `assets/data/blog/index.json` manifest.
+3. Regenerate the static archive, article pages, RSS feed, and sitemap:
+
+   ```bash
+   python3 tools/make-pages.py blog.html
+   python3 tools/build-blog.py
+   ```
+
+4. Review the archive and clean article URL at desktop and mobile widths, then commit the source and generated files together.
+
+`python3 tools/make-pages.py --check blog.html` and `python3 tools/build-blog.py --check` verify that generated output is current. Runtime hosting still requires no framework, package install, or build service.
 
 ---
 
@@ -732,8 +734,6 @@ Data Collection
 Data Quality
      ↓
 Statistical Analysis
-     ↓
-Segmentation
      ↓
 Issue Mapping
      ↓

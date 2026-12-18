@@ -78,24 +78,9 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
-  <url>
-    <loc>https://alvin-silva.asilvainnovations.com/blog#/blog/fixes-that-fail-in-education-reform</loc>
-    <lastmod>2026-08-12</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://alvin-silva.asilvainnovations.com/blog#/blog/what-a-roadmap-owes-its-region</loc>
-    <lastmod>2026-07-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://alvin-silva.asilvainnovations.com/blog#/blog/evaluation-without-theatre</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  
+  
+  
   <url>
     <loc>https://alvin-silva.asilvainnovations.com/personal-resilience/flipbook</loc>
     <lastmod>2026-10-22</lastmod>
@@ -179,5 +164,59 @@
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/automation-with-a-social-contract</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/anticipatory-action-decision-quality</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/personal-resilience-without-self-optimization</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/resilience-after-the-planning-workshop</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/data-access-is-not-digital-inclusion</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/recovery-is-a-system-not-a-streak</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/fixes-that-fail-in-education-reform</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/what-a-roadmap-owes-its-region</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://alvin-silva.asilvainnovations.com/blog/evaluation-without-theatre</loc>
+    <lastmod>2026-06-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

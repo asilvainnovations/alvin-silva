@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Alvin M. Silva, MDM — Blog</title>
+  <link>https://alvin-silva.asilvainnovations.com/blog</link>
+  <description>Articles on DRR–CCA and resilience, well-being and personal resilience, systems, innovation and strategy, and AI, data and digital inclusion from Alvin M. Silva, MDM.</description>
+  <language>en</language>
+  <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <atom:link href="https://alvin-silva.asilvainnovations.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Automation Needs a Social Contract</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/automation-with-a-social-contract</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/automation-with-a-social-contract</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Automation should come with explicit terms about benefit, burden, authority, and appeal. Efficiency alone cannot settle whether a system deserves trust.</description>
+    <category>AI, Data &amp; Digital Inclusion</category>
+    <category>automation</category>
+    <category>AI governance</category>
+    <category>accountability</category>
+    <category>digital inclusion</category>
+  </item>
+  <item>
+    <title>Anticipatory Action Is a Decision-Quality Problem</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/anticipatory-action-decision-quality</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/anticipatory-action-decision-quality</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A forecast can improve while decisions remain fragile. Anticipatory action needs explicit authority, proportionate options, and a way to learn without punishing uncertainty.</description>
+    <category>DRR–CCA &amp; Resilience</category>
+    <category>anticipatory action</category>
+    <category>decision-making</category>
+    <category>uncertainty</category>
+    <category>DRR</category>
+  </item>
+  <item>
+    <title>Personal Resilience Without Turning Life Into a Metrics Dashboard</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/personal-resilience-without-self-optimization</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/personal-resilience-without-self-optimization</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Measurement can support self-awareness, but resilience suffers when every feeling becomes a score and every difficult season becomes a personal performance failure.</description>
+    <category>Well-Being &amp; Personal Resilience</category>
+    <category>personal resilience</category>
+    <category>wellbeing</category>
+    <category>reflection</category>
+    <category>habits</category>
+  </item>
+  <item>
+    <title>What Resilience Work Owes People After the Workshop Ends</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/resilience-after-the-planning-workshop</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/resilience-after-the-planning-workshop</guid>
+    <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Participation creates obligations beyond a successful workshop: return what was learned, explain what changed, protect unfinished commitments, and leave decisions in capable hands.</description>
+    <category>DRR–CCA &amp; Resilience</category>
+    <category>resilience</category>
+    <category>participation</category>
+    <category>facilitation</category>
+    <category>accountability</category>
+  </item>
+  <item>
+    <title>Data Access Is Not the Same as Digital Inclusion</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/data-access-is-not-digital-inclusion</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/data-access-is-not-digital-inclusion</guid>
+    <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Publishing data or moving a service online expands availability, but inclusion depends on whether people can reach, interpret, question, and safely act on what is provided.</description>
+    <category>AI, Data &amp; Digital Inclusion</category>
+    <category>digital inclusion</category>
+    <category>data governance</category>
+    <category>accessibility</category>
+    <category>public services</category>
+  </item>
+  <item>
+    <title>Recovery Is a System, Not a Streak</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/recovery-is-a-system-not-a-streak</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/recovery-is-a-system-not-a-streak</guid>
+    <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Streaks make consistency visible but interruption catastrophic. A recovery system instead designs for lapses, changing capacity, and a low-friction return.</description>
+    <category>Well-Being &amp; Personal Resilience</category>
+    <category>recovery</category>
+    <category>personal resilience</category>
+    <category>systems thinking</category>
+    <category>habits</category>
+  </item>
+  <item>
+    <title>Fixes That Fail: Why Education Reforms Keep Rebounding</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/fixes-that-fail-in-education-reform</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/fixes-that-fail-in-education-reform</guid>
+    <pubDate>Wed, 12 Aug 2026 00:00:00 GMT</pubDate>
+    <description>A systems archetype explains why well-designed curriculum reforms often deliver relief first and regression later — and what to instrument instead.</description>
+    <category>Systems, Innovation &amp; Strategy</category>
+    <category>systems thinking</category>
+    <category>education</category>
+    <category>MEL</category>
+  </item>
+  <item>
+    <title>What a Roadmap Owes Its Region</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/what-a-roadmap-owes-its-region</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/what-a-roadmap-owes-its-region</guid>
+    <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+    <description>Notes from building a decade-long binding investment framework: validation is not a formality, it is the load-bearing wall.</description>
+    <category>Systems, Innovation &amp; Strategy</category>
+    <category>BIRD</category>
+    <category>governance</category>
+    <category>investment</category>
+  </item>
+  <item>
+    <title>Evaluation Without Theatre</title>
+    <link>https://alvin-silva.asilvainnovations.com/blog/evaluation-without-theatre</link>
+    <guid isPermaLink="true">https://alvin-silva.asilvainnovations.com/blog/evaluation-without-theatre</guid>
+    <pubDate>Tue, 30 Jun 2026 00:00:00 GMT</pubDate>
+    <description>Most mid-term reviews are performed rather than used. A short argument for designing evaluations that a programme manager would voluntarily read.</description>
+    <category>Systems, Innovation &amp; Strategy</category>
+    <category>MEL</category>
+    <category>evaluation</category>
+    <category>practice</category>
+  </item>
+</channel>
+</rss>
